@@ -83,6 +83,7 @@
   .gslot.full{border-style:solid;cursor:default}
   .gslot img{width:100%;height:100%;object-fit:cover;display:block}
   .gslot b,.pick b.kdel{position:absolute;top:1px;right:3px;background:rgba(163,51,51,.95);color:#fff;border-radius:50%;width:18px;height:18px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:11px;line-height:1;z-index:2}
+  .row>.fx0{flex:0 0 auto;min-width:0}
   .specr{display:flex;gap:8px;margin-bottom:8px}
   .specr input{flex:1}
   .specr button{flex:none}
@@ -113,7 +114,8 @@
     .card{padding:16px}
     .card h2{font-size:12px}
     .row>*{flex:1 1 100%;min-width:0}
-    
+    .row>.fx0{flex:1 1 40%}
+
     .btn{width:100%}
     .btn.mini{width:auto}
     .specr{flex-direction:column}
@@ -229,8 +231,8 @@
         </div>
       </div>
       <div class="row" style="margin-top:20px">
-        <div style="flex:0"><button class="btn" id="kaydet" onclick="urunKaydet()">Kaydet</button></div>
-        <div style="flex:0"><button class="btn line" onclick="formTemizle()">Temizle</button></div>
+        <div class="fx0"><button class="btn" id="kaydet" onclick="urunKaydet()">Kaydet</button></div>
+        <div class="fx0"><button class="btn line" onclick="formTemizle()">Temizle</button></div>
       </div>
     </div>
     <div class="card">

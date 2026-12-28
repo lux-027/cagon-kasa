@@ -32,12 +32,38 @@
   th{text-align:left;font-size:11px;letter-spacing:2px;color:var(--mut);text-transform:uppercase;padding:8px 10px;border-bottom:1px solid var(--line)}
   td{padding:10px;border-bottom:1px solid #1c2126}
   .mini{font-size:11px;padding:7px 14px}
-  #login{max-width:440px;margin:11vh auto;text-align:center}
-  #login .card{padding:40px 34px}
-  #gbtn{display:flex;justify-content:center;margin:18px 0}
+  #login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;position:relative;overflow:hidden;box-sizing:border-box}
+  #login::before{content:'';position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse 60% 45% at 50% 18%,rgba(201,162,75,.12),transparent 70%),
+               radial-gradient(ellipse 90% 55% at 50% 115%,rgba(201,162,75,.07),transparent 60%)}
+  #login::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.35;
+    background:repeating-linear-gradient(115deg,transparent 0 46px,rgba(255,255,255,.015) 46px 47px)}
+  .lcard{position:relative;width:100%;max-width:400px;background:linear-gradient(165deg,#15181d,#0c0f12);
+    border:1px solid rgba(201,162,75,.30);border-radius:20px;padding:48px 38px 30px;text-align:center;
+    box-shadow:0 34px 90px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.05);
+    animation:lup .7s cubic-bezier(.2,.8,.2,1)}
+  @keyframes lup{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  .lcard::before{content:'';position:absolute;top:-1px;left:14%;right:14%;height:1px;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .llogo{width:80px;height:80px;margin:0 auto 20px;border-radius:20px;padding:2px;
+    background:linear-gradient(140deg,var(--gold),#6b5424 60%,var(--gold));
+    box-shadow:0 0 46px rgba(201,162,75,.28),0 10px 26px rgba(0,0,0,.5)}
+  .llogo img{width:100%;height:100%;border-radius:18px;display:block;background:#0a0c0e}
+  .ltitle{font:italic 600 30px 'Playfair Display';color:var(--cream);letter-spacing:7px;margin:0}
+  .lsub{font-size:10px;letter-spacing:6px;color:var(--gold);margin-top:7px;text-transform:uppercase}
+  .lrule{display:flex;align-items:center;gap:10px;margin:22px auto;width:72%}
+  .lrule i{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(201,162,75,.55))}
+  .lrule i:last-child{background:linear-gradient(90deg,rgba(201,162,75,.55),transparent)}
+  .lrule span{color:var(--gold);font-size:8px}
+  .lnote{font-size:13px;line-height:1.75;color:var(--mut);margin:0 0 8px}
+  .lfoot{margin-top:28px;font-size:9px;letter-spacing:4px;color:#39404a}
+  #gbtn{display:flex;justify-content:center;margin:20px 0 4px;min-height:44px}
   .veya{color:var(--mut);font-size:11px;letter-spacing:2px;margin:16px 0}
   .msg{font-size:13px;padding:10px 14px;border-radius:8px;margin-bottom:14px;display:none}
-  .msg.err{display:block;color:#e88;border:1px solid #a33}
+  .msg.err{display:flex;align-items:center;gap:10px;text-align:left;color:#f2a6a6;
+    background:rgba(163,51,51,.13);border:1px solid rgba(224,96,96,.5);animation:shake .45s}
+  .msg.err::before{content:'⚠';font-size:16px;flex:none}
+  @keyframes shake{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
   .msg.ok{display:block;color:#7d8;border:1px solid #4a4}
   .msg.warn{display:block;color:#e3c878;border:1px solid var(--gold)}
   .imgs{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
@@ -97,25 +123,28 @@
     .ugrid{gap:10px}
     .ucard .uimg{height:100px}
     .top .btn{width:auto}
-    #login{margin:6vh auto}
-    #login .card{padding:26px 20px}
+    .lcard{padding:38px 22px 24px}
+    .ltitle{font-size:25px}
     .imgs .im{width:70px;height:70px}
   }
 </style>
 </head>
 <body>
 
-<!-- GİRİŞ: sadece izinli gmail adresleri kod alabilir -->
+<!-- GİRİŞ: sadece izinli google hesapları girebilir -->
 <div id="login">
-  <div class="card">
-    <img src="İmage/İkon.png" width="64" style="border-radius:12px">
-    <h1 style="margin-top:14px">Yönetim Paneli</h1>
-    <p class="sub">SADECE KAYITLI ADMİN E-POSTALARI GİREBİLİR</p>
+  <div class="lcard">
+    <div class="llogo"><img src="İmage/İkon.png" alt="CAGON"></div>
+    <h1 class="ltitle">CAGON</h1>
+    <div class="lsub">Yönetim Paneli</div>
+    <div class="lrule"><i></i><span>◆</span><i></i></div>
+    <p class="lnote">Bu alan yalnızca yetkili yönetici hesaplarına açıktır.<br>Devam etmek için Google hesabınla giriş yap.</p>
     <div class="msg" id="lmsg"></div>
     <div id="stepEmail">
       <div id="gbtn"></div>
     </div>
     <div id="stepCode" style="display:none"></div>
+    <div class="lfoot">CAGON SECURITY SYSTEMS</div>
   </div>
 </div>
 
@@ -216,7 +245,7 @@
 let TOKEN = localStorage.getItem('adm_token') || '';
 let DB = { categories: {}, products: [] };
 const $ = id => document.getElementById(id);
-const mesaj = (el, txt, cls) => { el.className = 'msg ' + cls; el.textContent = txt; };
+const mesaj = (el, txt, cls) => { el.className = 'msg ' + (cls||'err'); el.textContent = txt; };
 const slug = s => s.toLowerCase().replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ş/g,'s').replace(/ı/g,'i').replace(/ö/g,'o').replace(/ç/g,'c').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 
 /* ---------- SEKMELER ---------- */
@@ -250,7 +279,9 @@ async function otpLogin(){
 async function googleLogin(resp){
   const r = await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({credential:resp.credential})});
   const d = await r.json();
-  if(!r.ok) return mesaj($('lmsg'), d.error||'Giriş başarısız');
+  if(!r.ok) return mesaj($('lmsg'), r.status===403
+    ? 'Bu Google hesabı yönetim paneline yetkili değil. Yalnızca kayıtlı yönetici e-postaları girebilir.'
+    : (d.error||'Giriş başarısız'), 'err');
   TOKEN=d.token; localStorage.setItem('adm_token',TOKEN); panelAc(d.email);
 }
 function cikis(){ localStorage.removeItem('adm_token'); location.reload(); }

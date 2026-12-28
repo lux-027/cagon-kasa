@@ -107,5 +107,11 @@
         "Süreç": "Keşif → proje → üretim → montaj"
       }
     }
-  ]
+  ],
+  "meta": {
+    "otpSent": {
+      "cagonsecuritysystems@gmail.com": 1798482510929
+    },
+    "updatedAt": "2026-12-28T18:28:30.929Z"
+  }
 }

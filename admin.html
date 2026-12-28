@@ -54,7 +54,7 @@
   .gslot:hover{border-color:var(--gold);color:var(--gold)}
   .gslot.full{border-style:solid;cursor:default}
   .gslot img{width:100%;height:100%;object-fit:cover;display:block}
-  .gslot b{position:absolute;top:1px;right:3px;background:rgba(163,51,51,.95);color:#fff;border-radius:50%;width:18px;height:18px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:11px;line-height:1}
+  .gslot b,.pick b.kdel{position:absolute;top:1px;right:3px;background:rgba(163,51,51,.95);color:#fff;border-radius:50%;width:18px;height:18px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:11px;line-height:1;z-index:2}
   .specr{display:flex;gap:8px;margin-bottom:8px}
   .specr input{flex:1}
   .specr button{flex:none}
@@ -146,11 +146,16 @@
   <div class="tab" id="t-kategoriler">
     <div class="card">
       <h2>Kategoriler</h2>
-      <div class="row">
+      <div class="row" style="align-items:flex-end">
+        <div style="flex:0 0 auto">
+          <label>Görsel</label>
+          <div class="pick" id="pkat" style="width:96px;height:96px"><svg viewBox="0 0 24 24"><path d="M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zM8.5 11l2.5 3 3.5-4.5L19 15H5z"/><circle cx="8.5" cy="7.5" r="1.5"/></svg>Fotoğraf Seç</div>
+          <input type="file" id="f_kat_img" accept="image/*" hidden>
+        </div>
         <div><label>Kategori Adı</label><input id="k_ad" placeholder="örn. Silah Kasası"></div>
-        <div style="flex:0 0 auto;align-self:end"><button class="btn mini" onclick="katEkle()">+ Kategori Ekle</button></div>
+        <div style="flex:0 0 auto"><button class="btn mini" onclick="katEkle()">+ Kategori Ekle</button></div>
       </div>
-      <table id="ktablo"></table>
+      <div class="ugrid" id="ktablo" style="margin-top:18px"></div>
     </div>
   </div>
 
@@ -267,6 +272,7 @@ async function panelAc(email){
   $('panel').style.display='block';
   $('who').textContent = email;
   const r = await fetch('/api/data'); DB = await r.json();
+  DB.catImgs=DB.catImgs||{};
   genel(); katTablo(); katSelect(); urunTablo();
 }
 
@@ -285,13 +291,36 @@ function genel(){
 }
 
 /* ---------- KATEGORİLER ---------- */
+let KAT_IMG='';
+const PKAT_INNER=$('pkat').innerHTML;
+function katImgCiz(){
+  const pk=$('pkat');
+  if(KAT_IMG){pk.className='pick full';pk.innerHTML=`<img src="${KAT_IMG}"><b class="kdel">×</b>`;}
+  else{pk.className='pick';pk.innerHTML=PKAT_INNER;}
+}
+$('pkat').addEventListener('click',e=>{
+  if(e.target.classList&&e.target.classList.contains('kdel')){KAT_IMG='';katImgCiz();return;}
+  $('f_kat_img').click();
+});
+$('f_kat_img').addEventListener('change',async e=>{
+  if(!e.target.files[0])return;
+  try{KAT_IMG=await dosyaYukle(e.target.files[0]);katImgCiz();}
+  catch(err){mesaj($('pmsg'),String(err));}
+  e.target.value='';
+});
 function katTablo(){
-  $('ktablo').innerHTML='<tr><th>ID</th><th>Ad</th><th>Ürün</th><th></th></tr>'+
-    Object.entries(DB.categories).map(([id,ad])=>{
-      const n=DB.products.filter(p=>p.kat===id).length;
-      return `<tr><td style="color:var(--mut)">${id}</td><td>${ad}</td><td>${n}</td>
-        <td><button class="btn danger mini" onclick="katSil('${id}')">Sil</button></td></tr>`;
-    }).join('');
+  $('ktablo').innerHTML=Object.entries(DB.categories).map(([id,ad])=>{
+    const n=DB.products.filter(p=>p.kat===id).length;
+    const img=(DB.catImgs&&DB.catImgs[id])||'';
+    return `<div class="ucard">
+      <div class="uimg">${img?`<img src="${img}" loading="lazy">`:'<span class="ph">▣</span>'}</div>
+      <div class="ubody">
+        <div class="uname">${ad}</div>
+        <div class="uprice">${n} ürün · ${id}</div>
+        <div class="uact"><button class="btn danger mini" onclick="katSil('${id}')">Sil</button></div>
+      </div>
+    </div>`;
+  }).join('')||'<p style="color:var(--mut);font-size:13px">Henüz kategori yok.</p>';
 }
 function katSelect(){
   $('f_kat').innerHTML='<option value="">— kategori seç —</option>'+
@@ -310,11 +339,14 @@ function katEkle(){
   const ad=$('k_ad').value.trim(); if(!ad) return;
   let id=slug(ad)||'kategori-'+Date.now();
   DB.categories[id]=ad; $('k_ad').value='';
+  DB.catImgs=DB.catImgs||{};
+  if(KAT_IMG){DB.catImgs[id]=KAT_IMG;KAT_IMG='';katImgCiz();}
   katTablo(); katSelect(); kaydetDB('Kategori eklendi: '+ad);
 }
 function katSil(id){
   if(DB.products.some(p=>p.kat===id)) return mesaj($('pmsg'),'Bu kategoride ürün var, önce ürünleri taşı/sil.');
   delete DB.categories[id];
+  if(DB.catImgs) delete DB.catImgs[id];
   katTablo(); katSelect(); kaydetDB('Kategori silindi: '+id);
 }
 

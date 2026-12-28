@@ -169,7 +169,7 @@
     </div>
     <div class="card">
       <h2>Son Ürünler</h2>
-      <table id="gtablo"></table>
+      <div class="ugrid" id="gtablo"></div>
     </div>
   </div>
 
@@ -318,9 +318,17 @@ function genel(){
     `<div class="stat"><b>${k}</b><span>Kategori</span></div>`+
     `<div class="stat"><b>${gorsel}</b><span>Görsel</span></div>`+
     `<div class="stat"><b>${DB.meta&&DB.meta.updatedAt?new Date(DB.meta.updatedAt).toLocaleString('tr-TR'):'—'}</b><span>Son Güncelleme</span></div>`;
-  const per={}; DB.products.forEach(p=>per[p.kat]=(per[p.kat]||0)+1);
-  const rows=Object.entries(DB.categories).map(([id,ad])=>`<tr><td>${ad}</td><td style="color:var(--mut)">${id}</td><td>${per[id]||0}</td></tr>`).join('');
-  $('gtablo').innerHTML='<tr><th>Kategori</th><th>ID</th><th>Ürün Sayısı</th></tr>'+rows;
+  $('gtablo').innerHTML=DB.products.slice(-6).reverse().map(p=>{
+    const img=(p.imgs&&p.imgs[0])||p.kapak||'';
+    return `<div class="ucard">
+      <div class="uimg">${img?`<img src="${img}" loading="lazy">`:'<span class="ph">▣</span>'}</div>
+      <div class="ubody">
+        <div class="ucat">${DB.categories[p.kat]||p.kat}</div>
+        <div class="uname">${p.ad}</div>
+        <div class="uprice">${p.fiyat?p.fiyat.toLocaleString('tr-TR')+' ₺':'Fiyat İçin Arayın'}</div>
+      </div>
+    </div>`;
+  }).join('')||'<p style="color:var(--mut);font-size:13px">Henüz ürün yok.</p>';
 }
 
 /* ---------- KATEGORİLER ---------- */

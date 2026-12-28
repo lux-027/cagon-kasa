@@ -221,7 +221,9 @@ footer a:hover{color:var(--gold)}
 
   .feat-grid,.about,.detail,.contact-grid,.schem{grid-template-columns:1fr}
   .schem{gap:30px}
-  .schem .panel{padding:24px 18px 20px}
+  .schem .panel{padding:20px 14px 16px}
+  .schem svg{max-width:240px}
+  .sch-slider{margin-top:20px}
   .sch-info{text-align:center}
   .sch-info .num{font-size:34px}
   .sch-info h3{font-size:20px}

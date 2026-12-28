@@ -54,12 +54,40 @@ async function readDB() {
 }
 
 async function writeDB(sha, db) {
+  db.meta = db.meta || {};
+  db.meta.updatedAt = new Date().toISOString();
   const b64 = Buffer.from(JSON.stringify(db, null, 2), 'utf8').toString('base64');
-  await ghPut('data/db.json', b64, 'admin: update products', sha);
+  await ghPut('data/db.json', b64, 'admin: update db', sha);
 }
 
 function rawUrl(path) {
   return `https://raw.githubusercontent.com/${REPO}/main/${path.split('/').map(encodeURIComponent).join('/')}`;
 }
 
-module.exports = { makeToken, checkToken, ghGet, ghPut, readDB, writeDB, rawUrl };
+// Stateless OTP: 6 haneli kod = HMAC(secret, "otp:"+email+":"+window) mod 1e6, 5 dk pencere
+function otpCode(email, woff) {
+  const w = Math.floor(Date.now() / 300000) - (woff || 0);
+  const h = crypto.createHmac('sha256', SECRET).update('otp:' + email.toLowerCase() + ':' + w).digest();
+  return (h.readUInt32BE(0) % 1000000).toString().padStart(6, '0');
+}
+
+async function sendOtpMail(email, code) {
+  try {
+    const r = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(email), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        _subject: 'CAGON Yönetim Paneli - Doğrulama Kodu',
+        _captcha: 'false',
+        _template: 'table',
+        Kod: code,
+        'E-posta': email,
+        'Gecerlilik': '5 dakika'
+      })
+    });
+    const t = await r.text();
+    return { sent: r.ok, detail: t.slice(0, 300) };
+  } catch (e) { return { sent: false, detail: String(e) }; }
+}
+
+module.exports = { makeToken, checkToken, ghGet, ghPut, readDB, writeDB, rawUrl, otpCode, sendOtpMail };

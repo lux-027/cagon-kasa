@@ -243,21 +243,22 @@
 </footer>
 
 <script src="js/urunler.js"></script>
+<script src="js/veri.js"></script>
 <script>
   const liste = document.getElementById('liste');
   const filters = document.getElementById('filters');
+  let aktif = new URLSearchParams(location.search).get('kat') || 'hepsi';
 
   // Kategori butonlarını ürünlerden türet
-  const kats = [...new Set(URUNLER.map(u => u.kat))];
-  kats.forEach(k => {
-    const b = document.createElement('button');
-    b.textContent = KATEGORILER[k] || k;
-    b.dataset.kat = k;
-    filters.appendChild(b);
-  });
-
-  // URL'de ?kat= varsa o filtreyle aç
-  let aktif = new URLSearchParams(location.search).get('kat') || 'hepsi';
+  function kategoriCiz() {
+    filters.querySelectorAll('button:not([data-kat="hepsi"])').forEach(b => b.remove());
+    [...new Set(URUNLER.map(u => u.kat))].forEach(k => {
+      const b = document.createElement('button');
+      b.textContent = KATEGORILER[k] || k;
+      b.dataset.kat = k;
+      filters.appendChild(b);
+    });
+  }
 
   function ciz() {
     const secili = aktif === 'hepsi' ? URUNLER : URUNLER.filter(u => u.kat === aktif);
@@ -274,7 +275,8 @@
     ciz();
   });
 
-  ciz();
+  function __render(){ kategoriCiz(); ciz(); }
+  __render(); document.addEventListener('veri:ready', __render);
 </script>
 
 <script>

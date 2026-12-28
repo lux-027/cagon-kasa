@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yönetim — CAGON Kasa</title>
+<link rel="icon" type="image/png" href="İmage/İkon.png">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+  body{background:#0a0c0e}
+  .adm{max-width:1100px;margin:0 auto;padding:40px 5% 80px}
+  .adm h1{font:italic 600 34px 'Playfair Display';color:var(--gold);margin-bottom:4px}
+  .adm .sub{color:var(--mut);font-size:13px;letter-spacing:2px;margin-bottom:30px}
+  .card{background:#121519;border:1px solid var(--line);border-radius:14px;padding:24px;margin-bottom:24px}
+  .card h2{font-size:15px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin:0 0 18px}
+  .row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .row>*{flex:1;min-width:180px}
+  input,select,textarea{background:#0d1013;border:1px solid var(--line);color:var(--cream);padding:11px 14px;border-radius:8px;font-family:Jost;font-size:14px;width:100%;box-sizing:border-box}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+  label{display:block;font-size:11px;letter-spacing:1.5px;color:var(--mut);text-transform:uppercase;margin-bottom:6px}
+  .btn{background:linear-gradient(120deg,var(--gold),var(--gold-l));color:#0a0a0a;border:0;padding:12px 26px;border-radius:8px;font:600 13px Jost;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer}
+  .btn.line{background:none;border:1px solid var(--gold);color:var(--gold)}
+  .btn.danger{background:none;border:1px solid #a33;color:#e88}
+  .btn:disabled{opacity:.5;cursor:default}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{text-align:left;font-size:11px;letter-spacing:2px;color:var(--mut);text-transform:uppercase;padding:8px 10px;border-bottom:1px solid var(--line)}
+  td{padding:10px;border-bottom:1px solid #1c2126}
+  .mini{font-size:11px;padding:7px 14px}
+  #login{max-width:420px;margin:12vh auto;text-align:center}
+  #login .card{padding:40px 34px}
+  #gbtn{display:flex;justify-content:center;margin:18px 0}
+  .veya{color:var(--mut);font-size:11px;letter-spacing:2px;margin:14px 0}
+  .msg{font-size:13px;padding:10px 14px;border-radius:8px;margin-bottom:14px;display:none}
+  .msg.err{display:block;color:#e88;border:1px solid #a33}
+  .msg.ok{display:block;color:#7d8;border:1px solid #4a4}
+  .imgs{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .imgs .im{position:relative;width:84px;height:84px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .imgs .im img{width:100%;height:100%;object-fit:cover}
+  .imgs .im b{position:absolute;top:2px;right:4px;background:#a33;color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:12px}
+  .imgs .im.kapak{border-color:var(--gold)}
+  .imgs .im.kapak i{position:absolute;bottom:0;left:0;right:0;background:rgba(201,162,75,.9);color:#000;font-size:9px;text-align:center;font-style:normal;letter-spacing:1px}
+  .specr{display:flex;gap:8px;margin-bottom:8px}
+  .specr input{flex:1}
+  .specr button{flex:none}
+  #panel{display:none}
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;flex-wrap:wrap;gap:12px}
+  .top .who{font-size:12px;color:var(--mut)}
+</style>
+</head>
+<body>
+
+<!-- GİRİŞ -->
+<div id="login">
+  <div class="card">
+    <img src="İmage/İkon.png" width="64" style="border-radius:12px">
+    <h1 style="margin-top:14px">Yönetim Paneli</h1>
+    <p class="sub">Sadece yetkili hesaplar girebilir</p>
+    <div class="msg" id="lmsg"></div>
+    <div id="gbtn"></div>
+    <div class="veya">— veya panel şifresiyle —</div>
+    <input type="password" id="lpass" placeholder="Panel şifresi">
+    <button class="btn" style="width:100%;margin-top:12px" onclick="passLogin()">Giriş Yap</button>
+  </div>
+</div>
+
+<!-- PANEL -->
+<div class="adm" id="panel">
+  <div class="top">
+    <div><h1>CAGON Yönetim</h1><div class="sub">ÜRÜN &amp; KATEGORİ YÖNETİMİ</div></div>
+    <div><span class="who" id="who"></span> <button class="btn line mini" onclick="cikis()">Çıkış</button></div>
+  </div>
+  <div class="msg" id="pmsg"></div>
+
+  <!-- KATEGORİLER -->
+  <div class="card">
+    <h2>Kategoriler</h2>
+    <div class="row">
+      <div><label>Kategori Adı</label><input id="k_ad" placeholder="örn. Silah Kasası"></div>
+      <div style="flex:0;align-self:end"><button class="btn" onclick="katEkle()">+ Kategori Ekle</button></div>
+    </div>
+    <table id="ktablo"></table>
+  </div>
+
+  <!-- ÜRÜN EKLE / DÜZENLE -->
+  <div class="card">
+    <h2 id="fbaslik">Yeni Ürün</h2>
+    <input type="hidden" id="f_id">
+    <div class="row">
+      <div><label>Ürün Adı</label><input id="f_ad" placeholder="CG-60 Elite"></div>
+      <div><label>Kategori</label>
+        <select id="f_kat"></select>
+      </div>
+      <div><label>Fiyat (boş = Fiyat İçin Arayın)</label><input id="f_fiyat" type="number" placeholder="14900"></div>
+    </div>
+    <div class="row"><div><label>Kısa Açıklama (kartta görünür)</label><input id="f_kisa" placeholder="Elektronik şifreli · 60 kg"></div></div>
+    <div class="row"><div><label>Açıklama</label><textarea id="f_aciklama" rows="3"></textarea></div></div>
+    <div class="row">
+      <div>
+        <label>Kapak Resmi (1 adet)</label>
+        <input type="file" id="f_kapak" accept="image/*">
+      </div>
+      <div>
+        <label>Ürün Resimleri (en fazla 6)</label>
+        <input type="file" id="f_galeri" accept="image/*" multiple>
+      </div>
+    </div>
+    <div class="imgs" id="f_imgs"></div>
+    <div class="row" style="margin-top:16px">
+      <div>
+        <label>Teknik Özellikler</label>
+        <div id="specs"></div>
+        <button class="btn line mini" onclick="specEkle()">+ Özellik Satırı</button>
+      </div>
+    </div>
+    <div class="row" style="margin-top:20px">
+      <div style="flex:0"><button class="btn" id="kaydet" onclick="urunKaydet()">Kaydet</button></div>
+      <div style="flex:0"><button class="btn line" onclick="formTemizle()">Temizle</button></div>
+    </div>
+  </div>
+
+  <!-- ÜRÜN LİSTESİ -->
+  <div class="card">
+    <h2>Ürünler</h2>
+    <table id="utablo"></table>
+  </div>
+</div>
+
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script>
+let TOKEN = localStorage.getItem('adm_token') || '';
+let DB = { categories: {}, products: [] };
+let GCLIENT = '';
+
+const $ = id => document.getElementById(id);
+const mesaj = (el, txt, ok) => { el.className = 'msg ' + (ok ? 'ok' : 'err'); el.textContent = txt; };
+const slug = s => s.toLowerCase().replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ş/g,'s').replace(/ı/g,'i').replace(/ö/g,'o').replace(/ç/g,'c').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+
+/* ---------- GİRİŞ ---------- */
+fetch('/api/config').then(r=>r.json()).then(d=>{
+  GCLIENT = d.googleClientId;
+  if (GCLIENT && window.google) {
+    google.accounts.id.initialize({ client_id: GCLIENT, callback: googleLogin });
+    google.accounts.id.renderButton($('gbtn'), { theme:'filled_black', size:'large', text:'signin_with', locale:'tr' });
+  } else {
+    $('gbtn').innerHTML = '<span style="font-size:12px;color:var(--mut)">Google girişi yapılandırılmadı — şifre kullanın</span>';
+  }
+});
+
+async function googleLogin(resp) {
+  const r = await fetch('/api/login', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({credential: resp.credential}) });
+  const d = await r.json();
+  if (!r.ok) return mesaj($('lmsg'), d.error || 'Giriş başarısız');
+  TOKEN = d.token; localStorage.setItem('adm_token', TOKEN); panelAc(d.email);
+}
+async function passLogin() {
+  const r = await fetch('/api/login', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({password: $('lpass').value}) });
+  const d = await r.json();
+  if (!r.ok) return mesaj($('lmsg'), d.error || 'Giriş başarısız');
+  TOKEN = d.token; localStorage.setItem('adm_token', TOKEN); panelAc(d.email);
+}
+function cikis(){ localStorage.removeItem('adm_token'); location.reload(); }
+
+/* ---------- PANEL ---------- */
+const api = (p, body) => fetch('/api/' + p, { method:'POST', headers:{'Content-Type':'application/json','Authorization':'Bearer '+TOKEN}, body: JSON.stringify(body) });
+
+async function panelAc(email) {
+  $('login').style.display = 'none';
+  $('panel').style.display = 'block';
+  $('who').textContent = email;
+  const r = await fetch('/api/data');
+  DB = await r.json();
+  katTablo(); katSelect(); urunTablo();
+}
+
+function katTablo() {
+  $('ktablo').innerHTML = '<tr><th>ID</th><th>Ad</th><th>Ürün</th><th></th></tr>' +
+    Object.entries(DB.categories).map(([id, ad]) => {
+      const n = DB.products.filter(p => p.kat === id).length;
+      return `<tr><td style="color:var(--mut)">${id}</td><td>${ad}</td><td>${n}</td>
+        <td><button class="btn danger mini" onclick="katSil('${id}')">Sil</button></td></tr>`;
+    }).join('');
+}
+function katSelect() {
+  $('f_kat').innerHTML = Object.entries(DB.categories)
+    .map(([id, ad]) => `<option value="${id}">${ad}</option>`).join('');
+}
+function katEkle() {
+  const ad = $('k_ad').value.trim();
+  if (!ad) return;
+  let id = slug(ad) || 'kategori-' + Date.now();
+  DB.categories[id] = ad;
+  $('k_ad').value = '';
+  katTablo(); katSelect(); kaydetDB('Kategori eklendi: ' + ad);
+}
+function katSil(id) {
+  if (DB.products.some(p => p.kat === id)) return mesaj($('pmsg'), 'Bu kategoride ürün var, önce ürünleri taşı/sil.');
+  delete DB.categories[id];
+  katTablo(); katSelect(); kaydetDB('Kategori silindi: ' + id);
+}
+
+/* ---------- GÖRSEL ---------- */
+let IMGS = []; // {url}
+function imgCiz() {
+  $('f_imgs').innerHTML = IMGS.map((im, i) =>
+    `<div class="im${i===0?' kapak':''}"><img src="${im.url}">${i===0?'<i>KAPAK</i>':''}<b onclick="IMGS.splice(${i},1);imgCiz()">×</b></div>`).join('');
+}
+async function dosyaYukle(file) {
+  const b64 = await new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1]); r.readAsDataURL(file); });
+  const r = await api('upload', { name: file.name, data: b64 });
+  const d = await r.json();
+  if (!r.ok) throw new Error(d.error);
+  return d.url;
+}
+$('f_kapak').addEventListener('change', async e => {
+  if (!e.target.files[0]) return;
+  const url = await dosyaYukle(e.target.files[0]);
+  IMGS[0] ? IMGS[0] = {url} : IMGS.push({url});
+  imgCiz(); e.target.value = '';
+});
+$('f_galeri').addEventListener('change', async e => {
+  for (const f of e.target.files) {
+    if (IMGS.length >= 7) { mesaj($('pmsg'), 'En fazla kapak + 6 görsel.'); break; }
+    IMGS.push({url: await dosyaYukle(f)});
+  }
+  imgCiz(); e.target.value = '';
+});
+
+/* ---------- TEKNİK SATIRLAR ---------- */
+function specEkle(k='', v='') {
+  const d = document.createElement('div'); d.className = 'specr';
+  d.innerHTML = `<input placeholder="Özellik (örn. Ağırlık)" value="${k.replace(/"/g,'&quot;')}"><input placeholder="Değer (örn. 60 kg)" value="${v.replace(/"/g,'&quot;')}"><button class="btn danger mini" onclick="this.parentNode.remove()">×</button>`;
+  $('specs').appendChild(d);
+}
+
+/* ---------- ÜRÜN ---------- */
+function urunTablo() {
+  $('utablo').innerHTML = '<tr><th>Ürün</th><th>Kategori</th><th>Fiyat</th><th></th></tr>' +
+    DB.products.map(p => `<tr><td>${p.ad}</td><td>${DB.categories[p.kat]||p.kat}</td>
+      <td>${p.fiyat ? p.fiyat.toLocaleString('tr-TR') + ' ₺' : '—'}</td>
+      <td><button class="btn line mini" onclick="duzenle('${p.id}')">Düzenle</button>
+      <button class="btn danger mini" onclick="urunSil('${p.id}')">Sil</button></td></tr>`).join('');
+}
+function duzenle(id) {
+  const p = DB.products.find(x => x.id === id); if (!p) return;
+  $('fbaslik').textContent = 'Düzenle: ' + p.ad;
+  $('f_id').value = p.id; $('f_ad').value = p.ad; $('f_kat').value = p.kat;
+  $('f_fiyat').value = p.fiyat || ''; $('f_kisa').value = p.kisa || ''; $('f_aciklama').value = p.aciklama || '';
+  IMGS = (p.imgs || []).map(url => ({url})); imgCiz();
+  $('specs').innerHTML = ''; Object.entries(p.teknik || {}).forEach(([k,v]) => specEkle(k,v));
+  window.scrollTo({top: $('fbaslik').getBoundingClientRect().top + scrollY - 100, behavior:'smooth'});
+}
+function formTemizle() {
+  $('fbaslik').textContent = 'Yeni Ürün';
+  ['f_id','f_ad','f_fiyat','f_kisa','f_aciklama'].forEach(i => $(i).value = '');
+  IMGS = []; imgCiz(); $('specs').innerHTML = ''; specEkle();
+}
+function urunSil(id) {
+  if (!confirm('Ürün silinsin mi?')) return;
+  DB.products = DB.products.filter(p => p.id !== id);
+  urunTablo(); kaydetDB('Ürün silindi');
+}
+async function urunKaydet() {
+  const ad = $('f_ad').value.trim();
+  if (!ad || !$('f_kat').value) return mesaj($('pmsg'), 'Ürün adı ve kategori zorunlu.');
+  $('kaydet').disabled = true;
+  const teknik = {};
+  document.querySelectorAll('#specs .specr').forEach(r => {
+    const [a,b] = r.querySelectorAll('input');
+    if (a.value.trim()) teknik[a.value.trim()] = b.value.trim();
+  });
+  const id = $('f_id').value || slug(ad) + '-' + Date.now().toString(36);
+  const p = {
+    id, ad, kat: $('f_kat').value,
+    kapak: IMGS[0] ? IMGS[0].url : '',
+    imgs: IMGS.map(x => x.url),
+    fiyat: $('f_fiyat').value ? +$('f_fiyat').value : null,
+    kisa: $('f_kisa').value.trim(), aciklama: $('f_aciklama').value.trim(), teknik
+  };
+  const i = DB.products.findIndex(x => x.id === id);
+  i >= 0 ? DB.products[i] = p : DB.products.push(p);
+  await kaydetDB('Ürün kaydedildi: ' + ad);
+  urunTablo(); formTemizle(); $('kaydet').disabled = false;
+}
+async function kaydetDB(msg) {
+  const r = await api('save', { db: DB });
+  const d = await r.json();
+  mesaj($('pmsg'), r.ok ? msg : (d.error || 'Kayıt hatası'), r.ok);
+}
+
+/* otomatik oturum */
+if (TOKEN) { fetch('/api/data').then(()=>panelAc('oturum')); }
+specEkle();
+</script>
+<script src="js/paylas.js"></script>
+</body>
+</html>

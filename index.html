@@ -117,8 +117,10 @@
 </footer>
 
 <script src="js/urunler.js"></script>
+<script src="js/veri.js"></script>
 <script>
-  document.getElementById('one-cikan').innerHTML = URUNLER.slice(0, 4).map(urunKarti).join('');
+  function __render(){ document.getElementById('one-cikan').innerHTML = URUNLER.slice(0, 4).map(urunKarti).join(''); }
+  __render(); document.addEventListener('veri:ready', __render);
 </script>
 
 <script src="js/paylas.js"></script>

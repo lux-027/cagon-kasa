@@ -1,0 +1,111 @@
+{
+  "categories": {
+    "ev": "Ev / Rezidans",
+    "ofis": "Ofis & Evrak",
+    "yangin": "Yangın Sertifikalı",
+    "otel": "Otel",
+    "silah": "Silah Kasası",
+    "ozel": "Özel Üretim"
+  },
+  "products": [
+    {
+      "id": "cg-40-home",
+      "ad": "CG-40 Home",
+      "kat": "ev",
+      "kapak": "",
+      "imgs": [],
+      "fiyat": null,
+      "kisa": "Elektronik şifreli · Ankrajlı montaj · 40 kg",
+      "aciklama": "Ev ve rezidans kullanımı için kompakt çelik kasa. Dolap içine veya zemine sabitlenir; elektronik şifre ve yedek anahtarla açılır.",
+      "teknik": {
+        "Dış Ölçü": "40 × 35 × 35 cm",
+        "Ağırlık": "40 kg",
+        "Kilit": "Elektronik şifre + anahtar",
+        "Montaj": "Zemin / duvar ankrajı",
+        "Garanti": "10 yıl"
+      }
+    },
+    {
+      "id": "cg-90-office",
+      "ad": "CG-90 Office",
+      "kat": "ofis",
+      "kapak": "",
+      "imgs": [],
+      "fiyat": null,
+      "kisa": "Çift kilit · 3 raf · Evrak bölmesi",
+      "aciklama": "Ofisler ve işletmeler için geniş hacimli evrak kasası. Çift kilit sistemi, ayarlanabilir raflar ve iç evrak bölmesi ile gelir.",
+      "teknik": {
+        "Dış Ölçü": "90 × 45 × 45 cm",
+        "Ağırlık": "85 kg",
+        "Kilit": "Çift kilit (şifre + anahtar)",
+        "İç Donanım": "3 ayarlanabilir raf + evrak bölmesi",
+        "Garanti": "10 yıl"
+      }
+    },
+    {
+      "id": "cg-120-fire",
+      "ad": "CG-120 Fire",
+      "kat": "yangin",
+      "kapak": "",
+      "imgs": [],
+      "fiyat": null,
+      "kisa": "120 dk yangın dayanımı · Grade I",
+      "aciklama": "1010°C'de 120 dakika test edilmiş yangın dayanımlı kasa. Evrak, dijital medya ve kıymetli eşyalar için Grade I güvenlik sınıfı.",
+      "teknik": {
+        "Yangın Dayanımı": "120 dk / 1010°C",
+        "Güvenlik Sınıfı": "EN 1143-1 Grade I",
+        "Kilit": "Elektronik + mekanik yedek",
+        "Garanti": "10 yıl"
+      }
+    },
+    {
+      "id": "cg-200-hunter",
+      "ad": "CG-200 Hunter",
+      "kat": "silah",
+      "kapak": "",
+      "imgs": [],
+      "fiyat": null,
+      "kisa": "5 uzun silah · Mermi bölmesi · Yasal uyumlu",
+      "aciklama": "Ruhsatlı silah saklama mevzuatına uygun uzun silah kasası. 5 tüfek kapasitesi, kilitli mermi bölmesi ve yumuşak iç kaplama.",
+      "teknik": {
+        "Kapasite": "5 uzun silah",
+        "Ek Bölme": "Kilitli mermi / tabanca bölmesi",
+        "İç Kaplama": "Süngerli yumuşak döşeme",
+        "Montaj": "Duvar ankrajı",
+        "Garanti": "10 yıl"
+      }
+    },
+    {
+      "id": "cg-otel",
+      "ad": "CG-25 Hotel",
+      "kat": "otel",
+      "kapak": "",
+      "imgs": [],
+      "fiyat": null,
+      "kisa": "Laptop sığar · Master kod · Sessiz kapanış",
+      "aciklama": "Otel odaları için kompakt misafir kasası. 15\" laptop sığar, master kodlu yönetim ve sessiz kapı mekanizması.",
+      "teknik": {
+        "Dış Ölçü": "25 × 35 × 30 cm",
+        "Kapasite": "15\" laptop + evrak",
+        "Kilit": "Misafir şifresi + master kod",
+        "Garanti": "5 yıl"
+      }
+    },
+    {
+      "id": "cg-bespoke",
+      "ad": "CG-Bespoke",
+      "kat": "ozel",
+      "kapak": "",
+      "imgs": [],
+      "fiyat": null,
+      "kisa": "Ölçüye özel · Dolap içi / zemin altı",
+      "aciklama": "Mekânınıza göre tek üretim: dolap içi, zemin altı, duvar gömme veya mimari entegre kasa. Keşif sonrası projelendirilir.",
+      "teknik": {
+        "Ölçü": "Projeye özel",
+        "Montaj": "Gömme / ankraj / mobilya içi",
+        "Kilit": "Seçime göre",
+        "Süreç": "Keşif → proje → üretim → montaj"
+      }
+    }
+  ]
+}

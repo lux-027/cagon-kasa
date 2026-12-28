@@ -68,7 +68,9 @@
 </footer>
 
 <script src="js/urunler.js"></script>
+<script src="js/veri.js"></script>
 <script>
+  function __render(){
   const id = new URLSearchParams(location.search).get('id');
   const u = URUNLER.find(x => x.id === id);
   const el = document.getElementById('detail');
@@ -97,6 +99,8 @@
         .concat(URUNLER.filter(x => x.kat !== u.kat))
         .slice(0, 3).map(urunKarti).join('');
   }
+  }
+  __render(); document.addEventListener('veri:ready', __render);
 </script>
 
 <script src="js/paylas.js"></script>

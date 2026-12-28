@@ -3,7 +3,7 @@
 // img: İmage/ altındaki fotoğraf adı; boş bırakılırsa kasa çizimi gösterilir.
 // fiyat: null → "Fiyat İçin Arayın" yazılır.
 
-const KATEGORILER = {
+var KATEGORILER = {
   ev:     "Ev / Rezidans",
   ofis:   "Ofis & Evrak",
   yangin: "Yangın Sertifikalı",
@@ -12,7 +12,7 @@ const KATEGORILER = {
   ozel:   "Özel Üretim"
 };
 
-const URUNLER = [
+var URUNLER = [
   {
     id: "cg-40-home",
     ad: "CG-40 Home",
@@ -137,7 +137,7 @@ function kasaSvg(w, h) {
 }
 
 function urunImg(u, w, h) {
-  return u.img ? `<img src="İmage/${u.img}" alt="${u.ad}">` : kasaSvg(w, h);
+  return u.img ? `<img src="${u.img.startsWith('http') ? u.img : 'İmage/' + u.img}" alt="${u.ad}">` : kasaSvg(w, h);
 }
 function urunFiyat(u) {
   return u.fiyat ? "₺" + u.fiyat.toLocaleString("tr-TR") : "Fiyat İçin Arayın";

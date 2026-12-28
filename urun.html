@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ürün — CAGON Kasa</title>
+<meta property="og:title" content="CAGON Kasa — Güvenliğin Yeni Adı">
+<meta property="og:description" content="Yerli üretim premium çelik kasalar — ev, ofis, otel, silah ve özel üretim.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="__DOMAIN__/">
+<meta property="og:image" content="__DOMAIN__/%C4%B0mage/Logo.jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="İmage/İkon.png">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="index.html">
+    <img src="İmage/İkon.png" alt="CAGON Kasa">
+    <span>
+      <span class="word">C<i>A</i>GON</span>
+      <span class="sub">SECURITY SYSTEMS</span>
+    </span>
+  </a>
+  <ul id="menu">
+    <li><a href="index.html">Anasayfa</a></li>
+    <li><a href="urunler.html" class="active">Ürünler</a></li>
+    <li><a href="hakkimizda.html">Atölye</a></li>
+    <li><a href="iletisim.html">İletişim</a></li>
+  </ul>
+  <a class="nav-cta" href="iletisim.html">Özel Üretim</a>
+  <button class="hamburger" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+</nav>
+
+<section>
+  <a class="backlink" href="urunler.html">← Tüm Ürünler</a>
+  <div class="detail" id="detail"></div>
+</section>
+
+<section style="border-top:1px solid var(--line);padding-top:70px">
+  <div class="center"><div class="hr"></div><h2>Benzer Ürünler</h2></div>
+  <div class="products" id="benzer"></div>
+</section>
+
+<footer>
+  <div>
+    <div class="fbrand"><img src="İmage/İkon.png" alt=""><b>CAGON</b></div>
+    Güvenliğin Yeni Adı<br>Çelik kasa üretimi
+  </div>
+  <div>
+    <h4>SAYFALAR</h4>
+    <a href="urunler.html">Ürünler</a><br>
+    <a href="hakkimizda.html">Atölye</a><br>
+    <a href="iletisim.html">İletişim</a>
+  </div>
+  <div>
+    <h4>İLETİŞİM</h4>
+    <a href="tel:+905330346627">0533 034 66 27</a><br>
+    <a href="mailto:cagonsecuritysystems@gmail.com">cagonsecuritysystems@gmail.com</a>
+  </div>
+  <div>
+    <h4>CAGON</h4>
+    © 2026 Cagon Kasa<br>Security Systems
+  </div>
+</footer>
+
+<script src="js/urunler.js"></script>
+<script>
+  const id = new URLSearchParams(location.search).get('id');
+  const u = URUNLER.find(x => x.id === id);
+  const el = document.getElementById('detail');
+
+  if (!u) {
+    el.innerHTML = '<p class="empty" style="grid-column:1/-1">Ürün bulunamadı. <a href="urunler.html">Kataloğa dön →</a></p>';
+  } else {
+    document.title = u.ad + ' — CAGON Kasa';
+    const satirlar = Object.entries(u.teknik || {})
+      .map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join('');
+    el.innerHTML = `
+      <div class="art">${urunImg(u, 200, 260)}</div>
+      <div>
+        <span class="dcat">${KATEGORILER[u.kat] || u.kat}</span>
+        <h1>${u.ad}</h1>
+        <p class="desc">${u.aciklama}</p>
+        <div class="dprice">${urunFiyat(u)}</div>
+        <table class="spec-table">${satirlar}</table>
+        <div class="dactions">
+          <a class="btn-gold" href="tel:+905330346627">Hemen Ara · 0533 034 66 27</a>
+          <a class="btn-line" href="iletisim.html">Teklif İste</a>
+        </div>
+      </div>`;
+    document.getElementById('benzer').innerHTML =
+      URUNLER.filter(x => x.kat === u.kat && x.id !== u.id)
+        .concat(URUNLER.filter(x => x.kat !== u.kat))
+        .slice(0, 3).map(urunKarti).join('');
+  }
+</script>
+
+<script src="js/paylas.js"></script>
+</body>
+</html>

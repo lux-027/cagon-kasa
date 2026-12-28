@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Örnek 5 — Döner Kapı</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Jost:wght@300;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 32%,#1a1e23,#07090b 78%);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Jost;color:#e8e2d4;overflow:hidden}
+.t{font:italic 600 30px 'Playfair Display';color:#c9a24b;margin-bottom:2px}
+.s{font-size:12px;color:#9aa0a8;letter-spacing:2px;margin-bottom:10px}
+.scene{perspective:1600px;position:relative}
+.halo{position:absolute;top:50%;left:50%;width:620px;height:620px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(201,162,75,.12),transparent 62%);pointer-events:none}
+.safe{width:420px;transform-style:preserve-3d;transition:transform 1.6s cubic-bezier(.5,0,.2,1);filter:drop-shadow(0 28px 46px rgba(0,0,0,.8))}
+.safe.open{transform:scale(1.05)}
+.safe svg{display:block;width:100%;height:auto}
+/* kapı merkez eksende döner — revolving */
+.dw{transform-box:fill-box;transform-origin:center center;transition:transform 2.1s cubic-bezier(.6,0,.25,1),opacity .4s 1.6s}
+.safe.open .dw{transform:rotateY(-180deg);opacity:0}
+.kol{transform-box:fill-box;transform-origin:center;transition:transform 1.1s cubic-bezier(.5,0,.3,1)}
+.kol.turn{transform:rotate(720deg)}
+.ig{opacity:0;transition:opacity 1.1s .4s}
+.safe.open .ig{opacity:1}
+.spill{position:fixed;inset:0;background:radial-gradient(ellipse 160% 160% at 50% 48%,rgba(255,228,165,.8),rgba(201,162,75,.45) 45%,rgba(140,105,40,.28) 75%,rgba(70,52,20,.2) 100%);opacity:0;transition:opacity 1.2s .5s;pointer-events:none}
+.spill.on{opacity:1}
+.kbtn{cursor:pointer}
+.kbtn rect:first-child{transition:fill .12s}
+.kbtn.hit rect:first-child,.kbtn:active rect:first-child{fill:#c9a24b}
+.kbtn.hit text,.kbtn:active text{fill:#0a0a0a}
+.kbtn text{pointer-events:none}
+#flash{position:fixed;inset:0;background:radial-gradient(circle,#fff7e0,#e8cf9a);opacity:0;transition:opacity .5s;pointer-events:none;z-index:50}
+#flash.on{opacity:1}
+#ok{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font:italic 600 42px 'Playfair Display';color:#c9a24b;opacity:0;transition:.6s;pointer-events:none;z-index:51}
+#ok.on{opacity:1}
+a.b{position:fixed;bottom:20px;left:24px;color:#c9a24b;border:1px solid #c9a24b;padding:10px 22px;font-size:11px;letter-spacing:2px;text-decoration:none}
+</style></head><body>
+<div class="t">CAGON — Döner Kapı</div>
+<div class="s">ŞİFRE 1234 · KAPI MERKEZDE 180° DÖNER</div>
+<div class="scene"><div class="halo"></div>
+<div class="safe" id="safe"><svg viewBox="0 0 420 560">
+<defs>
+<linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#556270"/><stop offset=".45" stop-color="#2c343d"/><stop offset="1" stop-color="#13181d"/></linearGradient>
+<linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4550"/><stop offset=".5" stop-color="#222930"/><stop offset="1" stop-color="#12161a"/></linearGradient>
+<radialGradient id="gw" cx=".35" cy=".3" r="1"><stop offset="0" stop-color="#f0f4f8"/><stop offset=".4" stop-color="#9aa5ae"/><stop offset=".7" stop-color="#5a6672"/><stop offset="1" stop-color="#39424b"/></radialGradient>
+<radialGradient id="gc" cx=".5" cy=".35" r=".95"><stop offset="0" stop-color="#241c0c"/><stop offset=".55" stop-color="#100c06"/><stop offset="1" stop-color="#05070a"/></radialGradient>
+<radialGradient id="iw" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="rgba(255,224,155,.9)"/><stop offset=".55" stop-color="rgba(201,162,75,.3)"/><stop offset="1" stop-color="transparent"/></radialGradient>
+<linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d78f"/><stop offset=".5" stop-color="#c9a24b"/><stop offset="1" stop-color="#7d5f24"/></linearGradient>
+<linearGradient id="gbar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4dd92"/><stop offset=".55" stop-color="#d4ab54"/><stop offset="1" stop-color="#96712c"/></linearGradient>
+<filter id="bl" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="8"/></filter>
+<filter id="ds" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-opacity=".55"/></filter>
+</defs>
+<ellipse cx="210" cy="516" rx="170" ry="14" fill="#000" opacity=".6" filter="url(#bl)"/>
+<rect x="60" y="30" width="300" height="470" rx="12" fill="url(#gb)" stroke="#5f6b77" stroke-width="2"/>
+<rect x="60" y="30" width="300" height="18" rx="9" fill="rgba(255,255,255,.08)"/>
+<rect x="60" y="482" width="300" height="18" rx="9" fill="rgba(0,0,0,.32)"/>
+<rect x="90" y="500" width="48" height="14" rx="3" fill="#10151a"/><rect x="282" y="500" width="48" height="14" rx="3" fill="#10151a"/>
+<g><rect x="92" y="62" width="236" height="396" rx="6" fill="url(#gc)" stroke="#000" stroke-width="2"/>
+<circle class="ig" cx="210" cy="230" r="150" fill="url(#iw)"/>
+<line x1="92" y1="205" x2="328" y2="205" stroke="#4a545e" stroke-width="6"/><line x1="92" y1="315" x2="328" y2="315" stroke="#4a545e" stroke-width="6"/>
+<path d="M118 191 l12 -14 h36 l12 14 z" fill="url(#gbar)" stroke="#7d5f24"/><path d="M172 191 l12 -14 h36 l12 14 z" fill="url(#gbar)" stroke="#7d5f24"/><path d="M145 177 l12 -14 h30 l12 14 z" fill="url(#gbar)" stroke="#7d5f24"/>
+<path d="M126 301 l12 -14 h34 l12 14 z" fill="url(#gbar)" stroke="#7d5f24"/><path d="M180 301 l12 -14 h34 l12 14 z" fill="url(#gbar)" stroke="#7d5f24"/>
+<rect x="238" y="172" width="64" height="26" rx="2" fill="#2e4a34" stroke="#1e3324"/><rect x="238" y="182" width="64" height="5" fill="#c9b98a" opacity=".85"/>
+<rect x="240" y="406" width="70" height="28" rx="2" fill="#2e4a34" stroke="#1e3324"/><rect x="120" y="408" width="80" height="30" rx="2" fill="#26313a" stroke="#3d4954"/></g>
+<!-- döner kapı -->
+<g class="dw" filter="url(#ds)">
+<rect x="92" y="62" width="236" height="396" rx="6" fill="url(#gd)" stroke="#4a545e" stroke-width="2"/>
+<rect x="92" y="62" width="236" height="16" rx="7" fill="rgba(255,255,255,.09)"/>
+<rect x="104" y="74" width="212" height="372" rx="4" fill="none" stroke="url(#gg)" stroke-width="1.2" opacity=".75"/>
+<g fill="url(#gg)"><circle cx="108" cy="79" r="4"/><circle cx="312" cy="79" r="4"/><circle cx="108" cy="443" r="4"/><circle cx="312" cy="443" r="4"/></g>
+<!-- merkez pivot -->
+<rect x="206" y="62" width="8" height="396" fill="#0b0d0f" opacity=".5"/>
+<circle cx="210" cy="68" r="6" fill="url(#gw)"/><circle cx="210" cy="452" r="6" fill="url(#gw)"/>
+<rect x="126" y="84" width="168" height="26" rx="3" fill="url(#gg)" stroke="#7d5f24"/>
+<text x="210" y="102" text-anchor="middle" fill="#0a0a0a" font-size="14" font-weight="700" letter-spacing="3">ŞİFRE : 1234</text>
+<rect x="124" y="118" width="172" height="32" rx="4" fill="#090b06" stroke="#3a4249"/>
+<text id="sd" x="210" y="141" text-anchor="middle" fill="#e3c878" font-size="16" font-weight="600" letter-spacing="9" font-family="Consolas">––––</text>
+<g id="kol" class="kol"><circle cx="210" cy="190" r="26" fill="none" stroke="url(#gw)" stroke-width="7"/><g stroke="url(#gw)" stroke-width="5" stroke-linecap="round"><line x1="210" y1="190" x2="210" y2="169"/><line x1="210" y1="190" x2="210" y2="169" transform="rotate(120 210 190)"/><line x1="210" y1="190" x2="210" y2="169" transform="rotate(240 210 190)"/></g><circle cx="210" cy="190" r="8" fill="url(#gg)"/></g>
+<g id="kpad" font-weight="600" font-size="16" text-anchor="middle"></g>
+<text x="210" y="445" text-anchor="middle" fill="url(#gg)" font-size="13" font-weight="700" letter-spacing="5">CAGON</text>
+</g></svg></div></div><div class="spill"></div>
+<div id="flash"></div><div id="ok">✓ Kasa Açıldı</div><a class="b" href="../ornekler.html">« Örneklere Dön</a>
+<script src="ortak.js"></script>
+<script>
+// keypad'i bu kapıya yeniden konumlandır (ortak.js'in 420-genişliğine uygun: aynı koordinatlar, sadece biraz yukarı)
+var kp=document.getElementById('kpad');
+kp.innerHTML='';
+var L=[['1','2','3'],['4','5','6'],['7','8','9'],['C','0','DEL']];
+for(var r=0;r<4;r++)for(var c=0;c<3;c++){var d=L[r][c],x=120+c*63,y=230+r*44,lab=d==='DEL'?'⌫':d;
+kp.innerHTML+='<g class="kbtn" data-d="'+d+'"><rect x="'+x+'" y="'+y+'" width="54" height="36" rx="6" fill="#1a2127" stroke="#3a4249"/><rect x="'+x+'" y="'+y+'" width="54" height="7" rx="3.5" fill="rgba(255,255,255,.07)"/><text x="'+(x+27)+'" y="'+(y+24)+'" fill="#e3c878">'+lab+'</text></g>'}
+setOpen(function(){kol.classList.add('turn');setTimeout(function(){safe.classList.add('open')},900)});
+</script>
+</body></html>

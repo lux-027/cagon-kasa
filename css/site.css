@@ -262,10 +262,10 @@ footer a:hover{color:var(--gold)}
 .share-btn{position:fixed;bottom:76px;right:24px;width:50px;height:50px;border-radius:50%;background:linear-gradient(120deg,var(--gold),var(--gold-l));border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(201,162,75,.35);z-index:50;transition:.25s}
 .share-btn:hover{transform:translateY(-3px)}
 .share-btn svg{width:22px;height:22px;fill:#0a0a0a}
-.share-menu{position:fixed;bottom:136px;right:24px;background:#161616;border:1px solid var(--line);border-radius:12px;padding:8px;display:none;flex-direction:column;gap:4px;z-index:50;min-width:180px;box-shadow:0 16px 40px rgba(0,0,0,.6)}
+.share-menu{position:fixed;top:84px;right:24px;background:#161616;border:1px solid var(--line);border-radius:12px;padding:8px;display:none;flex-direction:column;gap:4px;z-index:50;min-width:180px;box-shadow:0 16px 40px rgba(0,0,0,.6)}
 .share-menu.open{display:flex}
 .share-menu a{display:flex;align-items:center;gap:10px;padding:10px 14px;color:var(--cream);font-size:13px;text-decoration:none;border-radius:8px;cursor:pointer}
 .share-menu a:hover{background:rgba(201,162,75,.12);color:var(--gold)}
 .share-menu svg{width:16px;height:16px;fill:var(--gold);flex:none}
-.toast{position:fixed;bottom:140px;right:24px;background:var(--gold);color:#0a0a0a;padding:10px 18px;border-radius:8px;font-size:12px;font-weight:600;opacity:0;transition:.3s;z-index:60;pointer-events:none}
+.toast{position:fixed;top:84px;right:24px;background:var(--gold);color:#0a0a0a;padding:10px 18px;border-radius:8px;font-size:12px;font-weight:600;opacity:0;transition:.3s;z-index:60;pointer-events:none}
 .toast.on{opacity:1}

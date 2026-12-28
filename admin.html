@@ -44,6 +44,17 @@
   .imgs .im b{position:absolute;top:2px;right:4px;background:#a33;color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:12px}
   .imgs .im.kapak{border-color:var(--gold)}
   .imgs .im.kapak i{position:absolute;bottom:0;left:0;right:0;background:rgba(201,162,75,.9);color:#000;font-size:9px;text-align:center;font-style:normal;letter-spacing:1px}
+  .pick{width:132px;height:132px;border:2px dashed var(--line);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;color:var(--mut);font-size:12px;letter-spacing:1px;background:#0d1013;transition:.2s;text-align:center;padding:6px}
+  .pick:hover{border-color:var(--gold);color:var(--gold)}
+  .pick svg{width:26px;height:26px;fill:currentColor}
+  .pick.full{border-style:solid;border-color:var(--gold);padding:0;overflow:hidden;position:relative}
+  .pick.full img{width:100%;height:100%;object-fit:cover}
+  .ggrid{display:grid;grid-template-columns:repeat(3,76px);gap:8px}
+  .gslot{width:76px;height:76px;border:2px dashed var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--mut);font-size:22px;font-weight:300;background:#0d1013;position:relative;overflow:hidden;transition:.2s}
+  .gslot:hover{border-color:var(--gold);color:var(--gold)}
+  .gslot.full{border-style:solid;cursor:default}
+  .gslot img{width:100%;height:100%;object-fit:cover;display:block}
+  .gslot b{position:absolute;top:1px;right:3px;background:rgba(163,51,51,.95);color:#fff;border-radius:50%;width:18px;height:18px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:11px;line-height:1}
   .specr{display:flex;gap:8px;margin-bottom:8px}
   .specr input{flex:1}
   .specr button{flex:none}
@@ -171,16 +182,18 @@
       <div class="row"><div><label>Kısa Açıklama (kartta görünür)</label><input id="f_kisa" placeholder="Elektronik şifreli · 60 kg"></div></div>
       <div class="row"><div><label>Açıklama</label><textarea id="f_aciklama" rows="3"></textarea></div></div>
       <div class="row">
-        <div>
+        <div style="flex:0 0 auto">
           <label>Kapak Resmi (1 adet)</label>
-          <input type="file" id="f_kapak" accept="image/*">
+          <div class="pick" id="pkapak"><svg viewBox="0 0 24 24"><path d="M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zM8.5 11l2.5 3 3.5-4.5L19 15H5z"/><circle cx="8.5" cy="7.5" r="1.5"/></svg>Fotoğraf Seç</div>
+          <input type="file" id="f_kapak" accept="image/*" hidden>
         </div>
         <div>
           <label>Ürün Resimleri (en fazla 6)</label>
-          <input type="file" id="f_galeri" accept="image/*" multiple>
+          <div class="ggrid" id="ggrid"></div>
+          <input type="file" id="f_galeri" accept="image/*" multiple hidden>
         </div>
       </div>
-      <div class="imgs" id="f_imgs"></div>
+      <div class="imgs" id="f_imgs" style="display:none"></div>
       <div class="row" style="margin-top:16px">
         <div>
           <label>Teknik Özellikler</label>
@@ -316,10 +329,24 @@ function katSil(id){
 
 /* ---------- GÖRSEL ---------- */
 let IMGS=[];
+const PICK_INNER=$('pkapak').innerHTML;
 function imgCiz(){
-  $('f_imgs').innerHTML=IMGS.map((im,i)=>
-    `<div class="im${i===0?' kapak':''}"><img src="${im.url}">${i===0?'<i>KAPAK</i>':''}<b onclick="IMGS.splice(${i},1);imgCiz()">×</b></div>`).join('');
+  const pk=$('pkapak');
+  if(IMGS[0]){pk.className='pick full';pk.innerHTML=`<img src="${IMGS[0].url}"><b class="gdel" data-i="0">×</b>`;}
+  else{pk.className='pick';pk.innerHTML=PICK_INNER;}
+  const gal=IMGS.slice(1);
+  $('ggrid').innerHTML=gal.map((im,i)=>
+    `<div class="gslot full"><img src="${im.url}"><b class="gdel" data-i="${i+1}">×</b></div>`).join('')
+    +(gal.length<6?`<div class="gslot" id="gslotAdd">+</div>`:'');
+  $('f_imgs').innerHTML='';
 }
+document.addEventListener('click',e=>{
+  if(e.target.classList&&e.target.classList.contains('gdel')){
+    IMGS.splice(+e.target.dataset.i,1);imgCiz();
+  }
+  if(e.target.id==='gslotAdd')$('f_galeri').click();
+});
+$('pkapak').addEventListener('click',e=>{if(!e.target.classList.contains('gdel'))$('f_kapak').click();});
 async function dosyaYukle(file){
   const b64=await new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.readAsDataURL(file);});
   const r=await api('upload',{name:file.name,data:b64});

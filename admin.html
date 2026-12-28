@@ -47,7 +47,18 @@
   .specr{display:flex;gap:8px;margin-bottom:8px}
   .specr input{flex:1}
   .specr button{flex:none}
-  .tab{display:none}
+  .ugrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .ucard{background:#0d1013;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .ucard .uimg{height:120px;background:#16191d;display:flex;align-items:center;justify-content:center}
+  .ucard .uimg img{width:100%;height:100%;object-fit:cover}
+  .ucard .uimg .ph{font-size:26px;color:var(--gold);opacity:.4}
+  .ucard .ubody{padding:12px 14px}
+  .ucard .ucat{font-size:10px;letter-spacing:1.5px;color:var(--gold);text-transform:uppercase}
+  .ucard .uname{font-size:15px;font-weight:500;margin:4px 0 2px}
+  .ucard .uprice{font-size:12px;color:var(--mut);margin-bottom:10px}
+  .ucard .uact{display:flex;gap:6px}
+  .ucard .uact .btn{flex:1;padding:8px 4px;font-size:10px;letter-spacing:1px;width:auto}
+.tab{display:none}
   .tab.on{display:block}
   .stat{display:inline-block;background:#0d1013;border:1px solid var(--line);border-radius:10px;padding:18px 26px;margin:0 12px 12px 0;min-width:150px}
   .stat b{display:block;font:600 30px 'Playfair Display';color:var(--gold)}
@@ -70,6 +81,8 @@
     .specr button{align-self:flex-end}
     .card{overflow-x:auto}
     table{min-width:420px}
+    .ugrid{gap:10px}
+    .ucard .uimg{height:100px}
     .top .btn{width:auto}
     #login{margin:6vh auto}
     #login .card{padding:26px 20px}
@@ -182,7 +195,7 @@
     </div>
     <div class="card">
       <h2>Ürünler</h2>
-      <table id="utablo"></table>
+      <div class="ugrid" id="utablo"></div>
     </div>
   </div>
 </div>
@@ -336,11 +349,19 @@ function specEkle(k='',v=''){
 
 /* ---------- ÜRÜNLER ---------- */
 function urunTablo(){
-  $('utablo').innerHTML='<tr><th>Ürün</th><th>Kategori</th><th>Fiyat</th><th></th></tr>'+
-    DB.products.map(p=>`<tr><td>${p.ad}</td><td>${DB.categories[p.kat]||p.kat}</td>
-      <td>${p.fiyat?p.fiyat.toLocaleString('tr-TR')+' ₺':'—'}</td>
-      <td><button class="btn line mini" onclick="duzenle('${p.id}')">Düzenle</button>
-      <button class="btn danger mini" onclick="urunSil('${p.id}')">Sil</button></td></tr>`).join('');
+  $('utablo').innerHTML=DB.products.map(p=>{
+    const img=(p.imgs&&p.imgs[0])||p.kapak||'';
+    return `<div class="ucard">
+      <div class="uimg">${img?`<img src="${img}" loading="lazy">`:'<span class="ph">▣</span>'}</div>
+      <div class="ubody">
+        <div class="ucat">${DB.categories[p.kat]||p.kat}</div>
+        <div class="uname">${p.ad}</div>
+        <div class="uprice">${p.fiyat?p.fiyat.toLocaleString('tr-TR')+' ₺':'Fiyat İçin Arayın'}</div>
+        <div class="uact"><button class="btn line mini" onclick="duzenle('${p.id}')">Düzenle</button>
+        <button class="btn danger mini" onclick="urunSil('${p.id}')">Sil</button></div>
+      </div>
+    </div>`;
+  }).join('')||'<p style="color:var(--mut);font-size:13px">Henüz ürün yok.</p>';
 }
 function duzenle(id){
   const p=DB.products.find(x=>x.id===id); if(!p)return;

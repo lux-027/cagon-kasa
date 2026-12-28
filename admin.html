@@ -369,7 +369,11 @@ async function kaydetDB(msg){
   mesaj($('pmsg'), r.ok?msg:(d.error||'Kayıt hatası'), r.ok?'ok':'err');
 }
 
-if(TOKEN){ panelAc('oturum'); }
+if(TOKEN){
+  let who='';
+  try{ who = JSON.parse(atob(TOKEN.split('.')[0].replace(/-/g,'+').replace(/_/g,'/'))).email || ''; }catch(e){}
+  panelAc(who);
+}
 </script>
 <script src="js/paylas.js"></script>
 </body>

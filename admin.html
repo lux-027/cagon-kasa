@@ -63,7 +63,7 @@
     .card{padding:16px}
     .card h2{font-size:12px}
     .row>*{flex:1 1 100%;min-width:0}
-    .row>div[style*="flex:0"]{flex:1 1 100%}
+    
     .btn{width:100%}
     .btn.mini{width:auto}
     .specr{flex-direction:column}
@@ -133,7 +133,7 @@
       <h2>Kategoriler</h2>
       <div class="row">
         <div><label>Kategori Adı</label><input id="k_ad" placeholder="örn. Silah Kasası"></div>
-        <div style="flex:0;align-self:end"><button class="btn" onclick="katEkle()">+ Kategori Ekle</button></div>
+        <div style="flex:0 0 auto;align-self:end"><button class="btn mini" onclick="katEkle()">+ Kategori Ekle</button></div>
       </div>
       <table id="ktablo"></table>
     </div>
